@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cotización de un PC por partes para editar video 4K 10-bit en DaVinci Resolve, con precios verificados en tiendas chilenas el 27-11-2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='14' height='9' rx='1.5' fill='%230a7266'/%3E%3Crect x='5' y='12' width='6' height='2' fill='%230a7266'/%3E%3C/svg%3E">
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>Cotización PC edición 4K</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: selector de versiones arriba; piezas a la izquierda y resumen fijo a la derecha; debajo, rendimiento estimado y referencias. */
+:root {
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --surface-2: #e6edeb;
+  --fg: #132322;
+  --muted: #566a67;
+  --line: #d3dedb;
+  --accent: #0a7266;
+  --accent-soft: #d6efea;
+  --track: #cfe6e1;
+  --ref: #8a9a97;
+  --ok: #1c7a3c;
+  --ok-soft: #dcf1e2;
+  --warn: #9a5800;
+  --warn-soft: #fbecd5;
+  --bad: #b3261e;
+  --bad-soft: #f8dcd9;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1514; --surface: #151f1e; --surface-2: #1c2826; --fg: #e4eeeb; --muted: #94a8a4; --line: #283533;
+    --accent: #45c9b8; --accent-soft: #163a35; --track: #1f3c38; --ref: #7f918e; --ok: #67cf8f; --ok-soft: #173424;
+    --warn: #e8a94e; --warn-soft: #3a2a12; --bad: #f27a6f; --bad-soft: #3d1d1a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1514; --surface: #151f1e; --surface-2: #1c2826; --fg: #e4eeeb; --muted: #94a8a4; --line: #283533;
+  --accent: #45c9b8; --accent-soft: #163a35; --track: #1f3c38; --ref: #7f918e; --ok: #67cf8f; --ok-soft: #173424;
+  --warn: #e8a94e; --warn-soft: #3a2a12; --bad: #f27a6f; --bad-soft: #3d1d1a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.12; font-weight: 700; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.02rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-data); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; }
+
+header.top { display: grid; gap: 10px; margin-bottom: 22px; max-width: 72ch; }
+header.top .lead { color: var(--muted); font-size: 1.02rem; }
+
+/* Versiones */
+.versions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+@media (max-width: 820px) { .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vbtn { text-align: left; font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; cursor: pointer; display: grid; gap: 2px; }
+.vbtn:hover { border-color: var(--accent); }
+.vbtn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.vbtn .vname { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
+.vbtn .vtotal { font-family: var(--font-data); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.vbtn .vidx { font-size: 0.8rem; color: var(--muted); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+@media (max-width: 940px) { .layout { grid-template-columns: minmax(0, 1fr); } .summary { position: static !important; order: -1; } }
+
+/* Resumen */
+.summary { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 14px; }
+.total { font-family: var(--font-data); font-size: 2.1rem; font-weight: 600; line-height: 1; }
+.meter { height: 10px; border-radius: 99px; background: var(--surface-2); position: relative; overflow: hidden; }
+.meter > span { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 99px; transition: width .25s ease; }
+.meter.over > span { background: var(--warn); }
+.meter-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+.status { font-size: 0.88rem; padding: 8px 10px; border-radius: 8px; }
+.status.ok { background: var(--ok-soft); color: var(--ok); }
+.status.warn { background: var(--warn-soft); color: var(--warn); }
+.status.bad { background: var(--bad-soft); color: var(--bad); }
+.issues { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.issues li { font-size: 0.85rem; padding: 7px 10px; border-radius: 8px; }
+.issues li.hard { background: var(--bad-soft); color: var(--bad); }
+.issues li.soft { background: var(--surface-2); color: var(--fg); }
+.toggle { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; cursor: pointer; }
+.toggle input { margin-top: 3px; accent-color: var(--accent); }
+.btn { font: 600 0.9rem var(--font-body); background: var(--accent); color: var(--surface); border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.btn:hover { filter: brightness(1.07); }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 6px 10px; font-size: 0.82rem; }
+.copy-out { width: 100%; min-height: 120px; font: 0.78rem/1.4 var(--font-data); background: var(--surface-2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 0.86rem; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; }
+
+/* Piezas */
+.parts { display: grid; gap: 14px; }
+.part { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: grid; gap: 10px; min-width: 0; }
+.part-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.part-why { font-size: 0.88rem; color: var(--muted); max-width: 70ch; }
+.opts { display: grid; gap: 6px; }
+.opt { display: block; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt-body { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: var(--bg); }
+.opt input:checked + .opt-body { border-color: var(--accent); background: var(--accent-soft); }
+.opt input:focus-visible + .opt-body { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--muted); margin-top: 4px; }
+.opt input:checked + .opt-body .dot { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
+.opt-name { font-weight: 600; }
+.opt-spec { grid-column: 2 / 3; font-size: 0.83rem; color: var(--muted); }
+.opt-price { text-align: right; white-space: nowrap; }
+.opt-price .alt { display: block; font-size: 0.76rem; color: var(--muted); }
+.opt-meta { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.79rem; align-items: center; margin-top: 3px; }
+.chip { font-family: var(--font-data); font-size: 0.7rem; padding: 2px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.up { background: var(--accent-soft); color: var(--accent); }
+.qty { font-family: var(--font-data); font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 520px) { .opt-body { grid-template-columns: 16px minmax(0, 1fr); } .opt-price { grid-column: 2 / 3; text-align: left; } .opt-meta { grid-column: 2 / 3; } }
+
+section.block { margin-top: 44px; display: grid; gap: 14px; }
+section.block > p { max-width: 72ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+blockquote { margin: 0; padding-left: 12px; border-left: 3px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+ol.steps, ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+
+/* Rendimiento: lista de medidores */
+.perf-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); align-items: center; }
+.key-bar { display: inline-block; width: 18px; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+.key-tick { display: inline-block; width: 2px; height: 14px; background: var(--ref); vertical-align: middle; margin-right: 6px; }
+.caps { display: grid; gap: 12px; }
+.cap { display: grid; grid-template-columns: minmax(0, 1fr) 44px 72px; gap: 4px 12px; align-items: center; padding: 2px 0; border-radius: 6px; }
+.cap-name { grid-column: 1 / 4; font-size: 0.9rem; font-weight: 500; }
+.cap-how { grid-column: 1 / 4; font-size: 0.76rem; color: var(--muted); margin-top: -2px; }
+.cap-bar { grid-column: 1 / 2; position: relative; height: 10px; border-radius: 4px; background: var(--track); }
+.cap-bar .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 0 4px 4px 0; transition: width .25s ease; }
+.cap-bar .tick { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--ref); border-radius: 1px; box-shadow: 0 0 0 2px var(--surface); }
+.cap-val { font-family: var(--font-data); font-variant-numeric: tabular-nums; text-align: right; font-size: 0.95rem; }
+.cap-st { justify-self: start; }
+.index-line { display: flex; align-items: baseline; gap: 10px; }
+.index-big { font-family: var(--font-body); font-size: 2.4rem; font-weight: 600; line-height: 1; }
+
+/* Curva precio / índice */
+.curve-wrap { width: 100%; }
+svg.curve { width: 100%; height: auto; display: block; overflow: visible; }
+svg.curve .grid { stroke: var(--line); stroke-width: 1; }
+svg.curve .axis-t { fill: var(--muted); font: 11px var(--font-data); }
+svg.curve .axis-title { fill: var(--muted); font: 11px var(--font-body); }
+svg.curve .vline { fill: none; stroke: var(--ref); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg.curve .vdot { fill: var(--ref); stroke: var(--surface); stroke-width: 2; }
+svg.curve .vlab { fill: var(--fg); font: 600 11.5px var(--font-body); }
+svg.curve .vlab.sub { fill: var(--muted); font: 11px var(--font-data); font-weight: 400; }
+svg.curve .sel { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+svg.curve .sel-lab { fill: var(--fg); font: 600 11.5px var(--font-body); }
+svg.curve .hit { fill: transparent; cursor: pointer; }
+svg.curve .hit:focus { outline: none; }
+svg.curve .hit:focus-visible { stroke: var(--accent); stroke-width: 2; }
+
+.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--fg); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.35; max-width: 260px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.tip strong { font-family: var(--font-data); font-size: 0.95rem; }
+
+/* Tablas */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+tbody tr:last-child td { border-bottom: 0; }
+thead th { font-family: var(--font-data); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 500; vertical-align: bottom; }
+td.n, th.n { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+tr.current td { background: var(--accent-soft); }
+.matrix { min-width: 660px; }
+.matrix th, .matrix td { text-align: center; }
+.matrix th:first-child, .matrix td:first-child { text-align: left; white-space: nowrap; }
+.matrix .on { background: var(--accent-soft); }
+.yes { color: var(--ok); font-weight: 600; }
+.no { color: var(--muted); }
+.sources li { overflow-wrap: anywhere; }
+footer { margin-top: 48px; font-size: 0.82rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: reduce) { .meter > span, .cap-bar .fill { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Cotización · mercado chileno · 27 nov 2026</span>
+    <h1>PC por partes para editar video 4K 10-bit en DaVinci Resolve</h1>
+    <p class="lead">Cuatro versiones con precios y stock revisados en las tiendas el mismo día. La versión Base cabe en $600.000. Elige una versión o cambia cualquier pieza: el total, la compatibilidad y el rendimiento estimado se recalculan.</p>
+  </header>
+
+  <div class="versions" id="versions" role="group" aria-label="Versiones"></div>
+
+  <div class="layout">
+    <div class="parts" id="parts"></div>
+
+    <aside class="summary" aria-label="Resumen de la cotización">
+      <span class="eyebrow" id="sum-label">Total</span>
+      <div class="total" id="total">$0</div>
+      <div>
+        <div class="meter" id="meter"><span id="meter-fill"></span></div>
+        <div class="meter-labels"><span>$0</span><span>Presupuesto inicial $600.000</span></div>
+      </div>
+      <div class="status ok" id="status"></div>
+      <ul class="issues" id="issues"></ul>
+      <label class="toggle" for="mode"><input type="checkbox" id="mode"> <span>Ver precio con otros medios de pago. Ambas tiendas cobran más con tarjeta que por transferencia.</span></label>
+      <dl class="kv" id="stores"></dl>
+      <label class="toggle" for="armado"><input type="checkbox" id="armado"> <span>Sumar armado en MyShop ("Servicio de Armado Gamer", <span class="num" id="armado-price"></span>)</span></label>
+      <button class="btn" id="copy" type="button">Copiar lista de compra</button>
+      <textarea class="copy-out" id="copy-out" readonly hidden aria-label="Lista de compra"></textarea>
+      <p class="small muted">No incluye monitor, teclado, mouse, Windows ni la licencia de DaVinci Resolve Studio.</p>
+    </aside>
+  </div>
+
+  <section class="block" id="perf">
+    <div class="perf-head">
+      <h2>Rendimiento estimado</h2>
+      <label class="toggle" for="studio"><input type="checkbox" id="studio" checked> <span>Con DaVinci Resolve Studio</span></label>
+    </div>
+    <p class="small muted">Estimación teórica a partir de benchmarks públicos (PassMark) y de lo que cada pieza decodifica por hardware. Sirve para comparar configuraciones entre sí; no es una medición dentro de Resolve.</p>
+    <div class="cols">
+      <div class="panel">
+        <div class="index-line"><span class="index-big" id="idx">0</span><span class="muted small" id="idx-label">índice general de 100</span></div>
+        <div class="legend"><span><span class="key-bar"></span>Configuración elegida</span><span><span class="key-tick"></span>Versión Base</span></div>
+        <div class="caps" id="caps"></div>
+      </div>
+      <div class="panel">
+        <h3>Cuánto rinde cada peso adicional</h3>
+        <p class="small muted">Índice general contra el precio total. Cada versión es un punto; la configuración elegida va destacada.</p>
+        <div class="curve-wrap"><svg class="curve" id="curve" viewBox="0 0 640 320" role="img" aria-label="Índice estimado según precio de cada versión"></svg></div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Versión</th><th>Qué cambia</th><th class="n">Total</th><th class="n">Índice</th><th>Tiendas</th><th></th></tr></thead>
+        <tbody id="vtable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="decode">
+    <h2>Qué formatos se decodifican por hardware</h2>
+    <p>El video 10-bit en H.264 o H.265 es pesado. Si lo decodifica el procesador por software, la línea de tiempo se traba. Las columnas marcadas son las que tiene la configuración elegida.</p>
+    <div class="table-wrap">
+      <table class="matrix">
+        <thead><tr id="matrix-head"><th>Códec y muestreo</th><th data-col="qsv">Procesador Intel<br>(Quick Sync)</th><th data-col="arc">Intel Arc<br>A / B</th><th data-col="rtx50">NVIDIA<br>RTX 50</th><th data-col="rtx40">NVIDIA<br>RTX 20/30/40</th><th data-col="amd">AMD Radeon<br>5000/6000/7000</th></tr></thead>
+        <tbody id="matrix"></tbody>
+      </table>
+    </div>
+    <p class="small"><strong>Procesador Intel (Quick Sync):</strong> los gráficos que vienen dentro del procesador (UHD 730 en los Core i5 y UHD 770 en los i7 e i9 de esta cotización, todos de 12ª a 14ª generación). Su motor de video, Quick Sync, decodifica H.265 10-bit aunque no haya tarjeta de video. Todos los procesadores de la lista lo tienen; los modelos que terminan en F no.</p>
+    <p class="small muted">Fuente: tabla de Puget Systems para DaVinci Resolve Studio (soporte RTX 50 desde Resolve Studio 20). Son capacidades de Resolve Studio: la versión gratis no promete decodificación por hardware.</p>
+  </section>
+
+  <section class="block" id="resolve">
+    <h2>DaVinci Resolve: gratis o Studio</h2>
+    <div class="cols">
+      <div class="panel">
+        <h3>Versión gratis</h3>
+        <blockquote>"The free version works with virtually all 8-bit video formats at up to 60fps in resolutions as high as Ultra HD 3840 x 2160."</blockquote>
+        <p class="small">Edita UHD (3840 × 2160) hasta 60 fps. Blackmagic la describe para formatos de 8 bits. Con material de cámara en 10-bit puede no abrir o ir lento.</p>
+      </div>
+      <div class="panel">
+        <h3>DaVinci Resolve Studio · US$295</h3>
+        <blockquote>"…support for multiple GPUs for real time playback of professional 10-bit formats, and accelerated H.264 and H.265 hardware decoding and encoding."</blockquote>
+        <p class="small">Es la versión que usa la decodificación por hardware de la tabla anterior. Con el dólar observado del 18-11-2026 (SII, $996,68) son unos <strong class="num" id="studio-clp"></strong>. Puede sumarse el IVA a servicios digitales y la comisión de la tarjeta.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Cómo decidir sin gastar de más</h3>
+      <ol class="steps">
+        <li>Abrir un clip de la cámara en MediaInfo (gratis) y anotar el formato (HEVC = H.265, AVC = H.264), la profundidad (8 o 10 bits) y el muestreo de color (4:2:0 o 4:2:2).</li>
+        <li>Instalar Resolve gratis e importar ese clip. Si se reproduce fluido, se puede partir sin pagar.</li>
+        <li>Si es H.265 10-bit, cualquier versión lo decodifica por hardware con Studio.</li>
+        <li>Si es H.264 10-bit, solo las tarjetas RTX 50 lo decodifican. Sin una, conviene editar con proxies.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="notes">
+    <h2>Antes de comprar</h2>
+    <ul class="plain">
+      <li>La versión Base cumple los mínimos que publica Blackmagic para Resolve 21 en Windows: 16 GB de RAM (32 GB si se usa Fusion) y gráficos integrados o tarjeta con al menos 4 GB. Sirve para cortar, corregir color y exportar en 4K; los efectos pesados van lentos.</li>
+      <li>Blackmagic pide 16 GB de memoria de video para las herramientas de IA avanzadas. De la lista, eso lo cumplen la RTX 5060 Ti, la 5070 Ti y la 5080 (16 GB) y la 5090 (32 GB).</li>
+      <li>Los procesadores de 14ª generación (i5-14400, i7-14700K, i9-14900K) necesitan la BIOS de la placa actualizada con el microcódigo 0x12B o posterior. Es la corrección de Intel para la inestabilidad de los Core de 13ª y 14ª generación de escritorio.</li>
+      <li>Todas las versiones usan DDR4: en el mercado chileno de noviembre de 2026, un módulo DDR5 de 16 GB cuesta cerca del doble que uno DDR4 de 16 GB.</li>
+      <li>Hay piezas con poco stock (marcadas en ámbar). Los precios cambian durante el día: confirmar en cada enlace antes de pagar.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="sources">
+    <h2>Fuentes y método</h2>
+    <ul class="plain sources small">
+      <li><strong>Precios y stock:</strong> revisados en myshop.cl y winpy.cl el <span id="checked"></span> (hora de Chile). En MyShop se lee el precio "Efectivo o Transferencia" y el de "Otros medios de pago" con el stock por sucursal; en Winpy, "Transferencia o Depósito", "Otros medios de pago" y las unidades en stock.</li>
+      <li><strong>Comparación entre tiendas:</strong> API pública de SoloTodo (agrega 320 tiendas chilenas). El enlace "Otras tiendas" de cada pieza lleva a su ficha.</li>
+      <li><strong>Rendimiento de procesadores y tarjetas:</strong> <a href="https://www.cpubenchmark.net/cpu_list.php" target="_blank" rel="noopener">PassMark CPU Mark</a> y <a href="https://www.videocardbenchmark.net/gpu_list.php" target="_blank" rel="noopener">PassMark G3D Mark</a>, que incluye los gráficos integrados.</li>
+      <li><strong>Fuente mínima por tarjeta:</strong> fichas de <a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/" target="_blank" rel="noopener">NVIDIA GeForce RTX 50</a> (Required System Power).</li>
+      <li><strong>Decodificación:</strong> <a href="https://www.pugetsystems.com/labs/articles/What-H-264-and-H-265-Hardware-Decoding-is-Supported-in-DaVinci-Resolve-Studio-2122/" target="_blank" rel="noopener">Puget Systems, decodificación H.264/H.265 en DaVinci Resolve Studio</a>.</li>
+      <li><strong>Resolve gratis y Studio:</strong> <a href="https://www.blackmagicdesign.com/products/davinciresolve/studio" target="_blank" rel="noopener">página de DaVinci Resolve Studio</a> y <a href="https://www.blackmagicdesign.com/us/support/content/readme/76871642674641dcbac137eb5cb46301" target="_blank" rel="noopener">requisitos de DaVinci Resolve 21.0.2</a>.</li>
+      <li><strong>Piezas:</strong> <a href="https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html" target="_blank" rel="noopener">ficha Intel Core i5-12400</a>, <a href="https://storage-asset.msi.com/datasheet/mb/global/PRO-H610M-A-DDR4.pdf" target="_blank" rel="noopener">datasheet MSI PRO H610M-A DDR4</a> y fichas de cada tienda.</li>
+      <li><strong>Intel 13ª y 14ª generación:</strong> <a href="https://community.intel.com/t5/Blogs/Tech-Innovation/Client/Intel-Core-13th-and-14th-Gen-Desktop-Instability-Root-Cause/post/1633533" target="_blank" rel="noopener">explicación de Intel sobre la inestabilidad y el microcódigo 0x12B</a>.</li>
+      <li><strong>Dólar:</strong> <a href="https://www.sii.cl/valores_y_fechas/dolar/dolar2026.htm" target="_blank" rel="noopener">dólar observado SII 2026</a>, último valor publicado: 18-11-2026, $996,68.</li>
+    </ul>
+  </section>
+
+  <footer>Los precios de tiendas chilenas cambian a diario. Antes de pagar, confirma el precio en cada enlace. La lista copiada trae los enlaces directos.</footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const DATA = {"budget": 600000, "checkedFrom": "27-11-2026 16:00", "checkedTo": "16:02", "parts": [{"key": "cpu", "label": "Procesador", "why": "Todos traen gráficos integrados con Quick Sync, que decodifican H.265 10-bit en Resolve Studio aunque no haya tarjeta de video.", "options": [{"id": "127943x1", "label": "Intel Core i5-12400", "qty": 1, "spec": "6 núcleos / 12 hilos · gráficos UHD 730 · incluye disipador", "perf": {"mark": 18838, "igpu": "UHD 730", "ig3d": 1545, "k": false, "boxCooler": true, "gen": 12}, "store": "MyShop", "offer": 197990, "normal": 208879, "url": "https://myshop.cl/producto/cpu-intel-core-i5-12400-25-ghz-18-mb-s1700-bx8071512400-p12591", "stock": "Web 19 · Providencia 6", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/127943-intel-core-i5-12400-bx8071512400"}, {"id": "233325x1", "label": "Intel Core i5-14400", "qty": 1, "spec": "10 núcleos / 16 hilos · gráficos UHD 730 · incluye disipador", "perf": {"mark": 24932, "igpu": "UHD 730", "ig3d": 1545, "k": false, "boxCooler": true, "gen": 14}, "store": "MyShop", "offer": 220990, "normal": 233144, "url": "https://myshop.cl/producto/cpu-intel-socket-lga-1700-core-i5-14400-25-ghz-6-core-bx8071514400-p37708", "stock": "Web +20 · Providencia 12", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/233325-intel-core-i5-14400-bx8071514400"}, {"id": "222075x1", "label": "Intel Core i7-14700K", "qty": 1, "spec": "20 núcleos / 28 hilos · gráficos UHD 770 · se vende sin disipador", "perf": {"mark": 51881, "igpu": "UHD 770", "ig3d": 1907, "k": true, "boxCooler": false, "gen": 14}, "store": "Winpy", "offer": 451744, "normal": 475520, "url": "https://www.winpy.cl/venta/procesador-intel-core-i7-14700k-raptor-lake-s-lga1700-20-cores-28-hilos-3-4-5-6ghz-unlocked/", "stock": "1 unidad en stock", "stockLow": true, "solotodo": "https://www.solotodo.cl/products/222075-intel-core-i7-14700k-bx8071514700k"}, {"id": "222080x1", "label": "Intel Core i9-14900K", "qty": 1, "spec": "24 núcleos / 32 hilos · gráficos UHD 770 · se vende sin disipador", "perf": {"mark": 58134, "igpu": "UHD 770", "ig3d": 1907, "k": true, "boxCooler": false, "gen": 14}, "store": "Winpy", "offer": 635360, "normal": 668800, "url": "https://www.winpy.cl/venta/procesador-intel-core-i9-14900k-raptor-lake-s-lga1700-24-cores-32-hilos-2-4-5-6ghz-36mb-cache-unlocked/", "stock": "5 unidades en stock", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/222080-intel-core-i9-14900k-bx8071514900k"}]}, {"key": "cooler", "label": "Disipador", "why": "Los Core i5 en caja traen disipador. Los modelos K no, y conviene uno de doble torre.", "options": [{"id": "incluido", "label": "Incluido con el procesador", "qty": 1, "spec": "Solo para los Core i5 en caja", "perf": {"incluido": true}, "store": null, "offer": 0, "normal": 0}, {"id": "368146x1", "label": "Thermalright Peerless Assassin 120 SE", "qty": 1, "spec": "Doble torre · 2 ventiladores de 120 mm · 154 mm de alto", "perf": {"h": 154}, "store": "Winpy", "offer": 46208, "normal": 48640, "url": "https://www.winpy.cl/venta/disipador-thermalright-peerless-assassin-120-se-extrem-lga1851-am5-dual-fan-negro/", "stock": "4 unidades en stock", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/368146-thermalright-peerless-assassin-120-se-extrem"}]}, {"key": "mb", "label": "Placa madre", "why": "LGA1700 con DDR4 en todas las versiones, así cualquier pieza de esta lista es compatible. La DDR4 cuesta cerca de la mitad que la DDR5 en Chile hoy.", "options": [{"id": "381044x1", "label": "MSI PRO H610M-A DDR4", "qty": 1, "spec": "2 ranuras DDR4 · DisplayPort 1.4 + HDMI 2.1 · 1 M.2 PCIe 3.0", "perf": {"slots": 2}, "store": "MyShop", "offer": 91424, "normal": 96452, "url": "https://myshop.cl/producto/mb-lga-s1700-intel-msi-pro-h610m-a-ddr4-2x-ddr4-1x-m2-displayporthdmi-m-atx-p42499", "stock": "Web +20 · Providencia +20", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/381044-msi-pro-h610m-a-ddr4"}, {"id": "223962x1", "label": "MSI PRO B760M-P DDR4", "qty": 1, "spec": "4 ranuras DDR4 (hasta 4 módulos) · DisplayPort 1.4 · 2 M.2 PCIe 4.0", "perf": {"slots": 4}, "store": "Winpy", "offer": 116128, "normal": 122240, "url": "https://www.winpy.cl/venta/placa-madre-msi-pro-b760m-p-lga1700-ddr4-2133-4800-mhz-m-2-x2-microatx/", "stock": "3 unidades en stock", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/223962-msi-pro-b760m-p-ddr4"}]}, {"key": "ram", "label": "Memoria RAM", "why": "Blackmagic pide 16 GB como mínimo y 32 GB para Fusion. Siempre en pares, para trabajar en dual channel.", "options": [{"id": "414349x2", "label": "Patriot Signature 8 GB DDR4-3200", "qty": 2, "spec": "16 GB en total", "perf": {"gb": 16, "modules": 2}, "store": "MyShop", "offer": 74990, "normal": 79114, "url": "https://myshop.cl/producto/patriot-signature-series-ddr4-8gb-1-x-8gb-3200mts-udimm-single-p46735", "stock": "Web +20 · Providencia +20", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/414349-patriot-signature-line-psd48g32002-1-x-8-gb-dimm-ddr4-3200"}, {"id": "414348x2", "label": "Patriot Signature 16 GB DDR4-3200", "qty": 2, "spec": "32 GB en total", "perf": {"gb": 32, "modules": 2}, "store": "MyShop", "offer": 142990, "normal": 150854, "url": "https://myshop.cl/producto/patriot-signature-line-series-ddr4-16gb-1-x-16gb-3200mhz-single-p46736", "stock": "Web +20 · Providencia +20", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/414348-patriot-signature-line-psd416g32002-1-x-16-gb-dimm-ddr4-3200"}, {"id": "414348x4", "label": "Patriot Signature 16 GB DDR4-3200", "qty": 4, "spec": "64 GB en total · necesita placa de 4 ranuras", "perf": {"gb": 64, "modules": 4}, "store": "MyShop", "offer": 142990, "normal": 150854, "url": "https://myshop.cl/producto/patriot-signature-line-series-ddr4-16gb-1-x-16gb-3200mhz-single-p46736", "stock": "Web +20 · Providencia +20", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/414348-patriot-signature-line-psd416g32002-1-x-16-gb-dimm-ddr4-3200"}]}, {"key": "gpu", "label": "Tarjeta de video", "why": "Acelera color, efectos, reducción de ruido y exportación. Las RTX 50 son las únicas que además decodifican H.264 10-bit.", "options": [{"id": "none", "label": "Sin tarjeta de video", "qty": 1, "spec": "El monitor se conecta a la placa", "perf": {"none": true}, "store": null, "offer": 0, "normal": 0}, {"id": "272349x1", "label": "ASRock Arc B570 Challenger 10 GB", "qty": 1, "spec": "10 GB · 249 mm", "perf": {"g3d": 14246, "vram": 10, "dec": "arc", "len": 249, "reqPsu": null, "name": "Arc B570"}, "store": "MyShop", "offer": 369990, "normal": 390339, "url": "https://myshop.cl/producto/intel-arc-b570-challenger-10gb-oc-p46781", "stock": "Web 0 · Providencia 1", "stockLow": true, "solotodo": "https://www.solotodo.cl/products/272349-asrock-arc-b570-challenger-10gb-oc-b570-cl-10go"}, {"id": "277572x1", "label": "MSI GeForce RTX 5060 Shadow 2X OC 8 GB", "qty": 1, "spec": "8 GB · 197 mm · NVIDIA pide fuente de 550 W", "perf": {"g3d": 20575, "vram": 8, "dec": "rtx50", "len": 197, "reqPsu": 550, "name": "RTX 5060"}, "store": "MyShop", "offer": 559500, "normal": 590273, "url": "https://myshop.cl/producto/geforce-rtx-5060-8g-shadow-2x-oc-p38536", "stock": "Web 13 · Providencia 2", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/277572-msi-geforce-rtx-5060-8g-shadow-2x-oc-g5060-8s2c"}, {"id": "279541x1", "label": "MSI GeForce RTX 5060 Ti Shadow 2X OC 16 GB", "qty": 1, "spec": "16 GB · 226 mm · fuente de 600 W", "perf": {"g3d": 22639, "vram": 16, "dec": "rtx50", "len": 226, "reqPsu": 600, "name": "RTX 5060 Ti"}, "store": "MyShop", "offer": 959990, "normal": 1012789, "url": "https://myshop.cl/producto/tarjeta-de-video-msi-geforce-rtx-5060-ti-16g-shadow-2x-oc-plus-16-gb-gddr7-128-bit-g506t-16s2cp-p39000", "stock": "Web +20 · Providencia 4", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/279541-msi-geforce-rtx-5060-ti-16g-shadow-2x-oc-plus-g506t-16s2cp"}, {"id": "278072x1", "label": "ASUS Dual GeForce RTX 5070 OC 12 GB", "qty": 1, "spec": "12 GB · 249 mm · fuente de 650 W", "perf": {"g3d": 28681, "vram": 12, "dec": "rtx50", "len": 249, "reqPsu": 650, "name": "RTX 5070"}, "store": "MyShop", "offer": 1075990, "normal": 1135169, "url": "https://myshop.cl/producto/asus-pci-express-50-nvidia-geforce-rtx-5070-gddr6-sdram-displayport-hdmi-p37152", "stock": "Web 6 · Providencia 4", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/278072-asus-dual-geforce-rtx-5070-12gb-gddr7-oc-edition-dual-rtx5070-o12g-90yv0m17-m0aa00"}, {"id": "266814x1", "label": "MSI GeForce RTX 5070 Ti Ventus 3X OC 16 GB", "qty": 1, "spec": "16 GB · 303 mm · fuente de 750 W", "perf": {"g3d": 32331, "vram": 16, "dec": "rtx50", "len": 303, "reqPsu": 750, "name": "RTX 5070 Ti"}, "store": "Winpy", "offer": 1515136, "normal": 1594880, "url": "https://www.winpy.cl/venta/tarjeta-grafica-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc-16gb-gddr7-pcie-5-0/", "stock": "2 unidades en stock", "stockLow": true, "solotodo": "https://www.solotodo.cl/products/266814-msi-geforce-rtx-5070-ti-16g-ventus-3x-oc-g507t-16v3c"}, {"id": "415369x1", "label": "MSI GeForce RTX 5080 Ventus 3X OC 16 GB", "qty": 1, "spec": "16 GB · 303 mm · fuente de 850 W", "perf": {"g3d": 35651, "vram": 16, "dec": "rtx50", "len": 303, "reqPsu": 850, "name": "RTX 5080"}, "store": "MyShop", "offer": 1999500, "normal": 2109473, "url": "https://myshop.cl/producto/vga-msi-geforce-rtx5080-16g-ventus-3x-oc-p46757", "stock": "Web 6 · Providencia 2", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/415369-msi-geforce-rtx-5080-16g-ventus-3x-oc-g5080-16v3c"}, {"id": "269746x1", "label": "ASUS TUF Gaming GeForce RTX 5090 OC 32 GB", "qty": 1, "spec": "32 GB · 359 mm · fuente de 1000 W", "perf": {"g3d": 39042, "vram": 32, "dec": "rtx50", "len": 359, "reqPsu": 1000, "name": "RTX 5090"}, "store": "Winpy", "offer": 6737248, "normal": 7091840, "url": "https://www.winpy.cl/venta/tarjeta-grafica-asus-tuf-gaming-geforce-rtx-5090-oc-de-32gb-gddr7/", "stock": "1 unidad en stock", "stockLow": true, "solotodo": "https://www.solotodo.cl/products/269746-asus-tuf-gaming-geforce-rtx-5090-32gb-gddr7-oc-edition-tuf-rtx5090-o32g-gaming-90yv0ly0-mvaa00"}]}, {"key": "ssd", "label": "Almacenamiento", "why": "Sistema, Resolve y caché. El material de cámara puede ir en un disco externo.", "options": [{"id": "253891x1", "label": "KingSpec NE 512 GB NVMe", "qty": 1, "spec": "512 GB · PCIe 3.0", "perf": {"gb": 512}, "store": "MyShop", "offer": 89900, "normal": 94845, "url": "https://myshop.cl/producto/ssd-m2-2280-512-gb-kingspec-m2-2280-nvme-pcie-30-p38672", "stock": "Web 12 · Providencia 7", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/253891-kingspec-512-gb-ne-512gb-2280"}, {"id": "213791x1", "label": "A-DATA Legend 710 1 TB NVMe", "qty": 1, "spec": "1 TB · PCIe 3.0", "perf": {"gb": 1000}, "store": "MyShop", "offer": 143970, "normal": 151888, "url": "https://myshop.cl/producto/ssd-m2-2280-1-tb-a-data-legend-710-pcie-30-x4-aleg-710-1tcs-p22888", "stock": "Web +20 · Providencia +20", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/213791-a-data-legend-710-1-tb-aleg-710-1tcs"}, {"id": "365045x1", "label": "Crucial E100 2 TB NVMe", "qty": 1, "spec": "2 TB · PCIe 4.0 · TLC", "perf": {"gb": 2000}, "store": "MyShop", "offer": 369990, "normal": 390339, "url": "https://myshop.cl/producto/crucial-e100-2tb-pcie-gen4-nvme-m2-ssd-p45025", "stock": "Web 14 · Providencia 5", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/365045-crucial-e100-2-tb-ct2000e100ssd8"}]}, {"key": "psu", "label": "Fuente de poder", "why": "Debe cumplir la potencia que NVIDIA pide para cada tarjeta.", "options": [{"id": "398328x1", "label": "Xilence Gaming XN220 650 W", "qty": 1, "spec": "650 W · 80 PLUS Bronze", "perf": {"w": 650}, "store": "MyShop", "offer": 36950, "normal": 38982, "url": "https://myshop.cl/producto/650w-gaming-series-p47007", "stock": "Web +20 · Providencia 11", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/398328-xilence-gaming-xn220-xp650r10-650-w"}, {"id": "396771x1", "label": "XPG Kyber II 750 W", "qty": 1, "spec": "750 W · 80 PLUS Gold · ATX 3.1", "perf": {"w": 750}, "store": "Winpy", "offer": 72352, "normal": 76160, "url": "https://www.winpy.cl/venta/fuente-de-poder-xpg-kyber-ii-de-750w-atx-3-1-80-gold/", "stock": "3 unidades en stock", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/396771-xpg-kyber-ii-750w-kyberii750g-bkccl-750-w"}, {"id": "394048x1", "label": "XPG Kyber II 850 W", "qty": 1, "spec": "850 W · 80 PLUS Gold · ATX 3.1", "perf": {"w": 850}, "store": "MyShop", "offer": 74500, "normal": 78598, "url": "https://myshop.cl/producto/fuente-de-poder-850w-certificada-xpg-kyber-ii-850g-p43070", "stock": "Web 2 · Providencia 1", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/394048-xpg-kyber-ii-850w-kyberii850g-bkccl-850-w"}, {"id": "242713x1", "label": "Nox Hummer X 1000 W", "qty": 1, "spec": "1000 W · 80 PLUS Gold · modular", "perf": {"w": 1000}, "store": "Winpy", "offer": 119168, "normal": 125440, "url": "https://www.winpy.cl/venta/fuente-de-poder-hummer-x-1000w-atx-80-gold-modular/", "stock": "2 unidades en stock", "stockLow": true, "solotodo": "https://www.solotodo.cl/products/242713-nox-hummer-x-1000w-1000-w"}]}, {"key": "case", "label": "Gabinete", "why": "Tiene que caber la tarjeta de video y el disipador.", "options": [{"id": "217154x1", "label": "Gamemax Storm", "qty": 1, "spec": "Micro ATX · tarjeta hasta 320 mm · disipador hasta 155 mm · 1 ventilador", "perf": {"gpuMax": 320, "coolerMax": 155}, "store": "MyShop", "offer": 27500, "normal": 29013, "url": "https://myshop.cl/producto/gabinete-gamemax-storm-sfuente-micro-atx-rgb-gris-oscuro-p26577", "stock": "Web 14 · Providencia 4", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/217154-gamemax-storm-bk"}, {"id": "269081x1", "label": "Gamemax Diamond CP", "qty": 1, "spec": "ATX · tarjeta hasta 340 mm · disipador hasta 170 mm · 4 ventiladores", "perf": {"gpuMax": 340, "coolerMax": 170}, "store": "Winpy", "offer": 44992, "normal": 47360, "url": "https://www.winpy.cl/venta/gabinete-gamer-gamemax-diamond-cp-bk-midi-atx-4-ventiladores-controlador-rgb-negro/", "stock": "27 unidades en stock", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/269081-gamemax-diamond-cp-black"}, {"id": "360401x1", "label": "Cooler Master Elite 302", "qty": 1, "spec": "Micro ATX · tarjeta hasta 365 mm · disipador hasta 164 mm · 3 ventiladores", "perf": {"gpuMax": 365, "coolerMax": 164}, "store": "Winpy", "offer": 49248, "normal": 51840, "url": "https://www.winpy.cl/venta/gabinete-cooler-master-elite-302-micro-atx-compacto-negro/", "stock": "3 unidades en stock", "stockLow": false, "solotodo": "https://www.solotodo.cl/products/360401-cooler-master-elite-302-black-e302-kgnn-s00"}]}], "versions": [{"key": "base", "name": "Base", "blurb": "Dentro de $600.000. Sin tarjeta de video: los gráficos integrados decodifican H.265 10-bit.", "pick": {"cpu": "127943x1", "cooler": "incluido", "mb": "381044x1", "ram": "414349x2", "gpu": "none", "ssd": "253891x1", "psu": "398328x1", "case": "217154x1"}, "total": 593744}, {"key": "intermedia", "name": "Intermedia", "blurb": "La Base con más núcleos, 32 GB y una RTX 5060, que decodifica todos los formatos 10-bit.", "pick": {"cpu": "233325x1", "cooler": "incluido", "mb": "381044x1", "ram": "414348x2", "gpu": "277572x1", "ssd": "213791x1", "psu": "398328x1", "case": "217154x1"}, "total": 1366314}, {"key": "avanzada", "name": "Avanzada", "blurb": "Core i7, RTX 5060 Ti de 16 GB (lo que Blackmagic pide para las herramientas de IA) y placa de 4 ranuras.", "pick": {"cpu": "222075x1", "cooler": "368146x1", "mb": "223962x1", "ram": "414348x2", "gpu": "279541x1", "ssd": "213791x1", "psu": "396771x1", "case": "269081x1"}, "total": 2121364}, {"key": "profesional", "name": "Profesional", "blurb": "64 GB de RAM, RTX 5070 Ti y 2 TB. Para proyectos largos, Fusion y reducción de ruido.", "pick": {"cpu": "222075x1", "cooler": "368146x1", "mb": "223962x1", "ram": "414348x4", "gpu": "266814x1", "ssd": "365045x1", "psu": "394048x1", "case": "269081x1"}, "total": 3190658}], "matrix": [{"fmt": "H.264 8-bit 4:2:0", "v": [1, 1, 1, 1, 1]}, {"fmt": "H.264 10-bit 4:2:0", "v": [0, 0, 1, 0, 0]}, {"fmt": "H.264 10-bit 4:2:2", "v": [0, 0, 1, 0, 0]}, {"fmt": "H.265 8-bit 4:2:0", "v": [1, 1, 1, 1, 1]}, {"fmt": "H.265 10-bit 4:2:0", "v": [1, 1, 1, 1, 1]}, {"fmt": "H.265 10-bit 4:2:2", "v": [1, 1, 1, 0, 0]}], "armado": {"offer": 30000, "normal": 31650, "url": "https://myshop.cl/producto/servicio-de-armado-equipos-gamer-p20712"}, "studio": {"usd": 295, "rate": 996.68, "clp": 294021}};
+const CLP = n => "$" + Math.round(n).toLocaleString("es-CL");
+const MM = n => "$" + (n / 1e6).toLocaleString("es-CL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MM";
+const PARTS = DATA.parts;
+const byId = {};
+PARTS.forEach(p => { byId[p.key] = {}; p.options.forEach(o => { byId[p.key][o.id] = o; }); });
+const state = { pick: { ...DATA.versions[0].pick }, card: false, armado: false, studio: true };
+
+/* ---------- Modelo de rendimiento estimado ---------- */
+const DEC = {
+  qsv:   { h265_10_420: true, h265_10_422: true, h264_10_422: false },
+  arc:   { h265_10_420: true, h265_10_422: true, h264_10_422: false },
+  rtx50: { h265_10_420: true, h265_10_422: true, h264_10_422: true }
+};
+const SW_NEED = { h265_10_420: 60000, h265_10_422: 70000, h264_10_422: 50000 };
+const CAPS = [
+  { k: "h265_10_420", label: "Reproducir 4K H.265 10-bit 4:2:0", w: 0.15, fmt: true },
+  { k: "h265_10_422", label: "Reproducir 4K H.265 10-bit 4:2:2", w: 0.15, fmt: true },
+  { k: "h264_10_422", label: "Reproducir 4K H.264 10-bit 4:2:2", w: 0.10, fmt: true },
+  { k: "color", label: "Color y efectos en tiempo real", w: 0.20 },
+  { k: "ia", label: "Reducción de ruido e IA", w: 0.10 },
+  { k: "export", label: "Exportar en 4K", w: 0.15 },
+  { k: "fusion", label: "Fusion y proyectos largos", w: 0.15 }
+];
+
+function sel(pick) { const s = {}; PARTS.forEach(p => { s[p.key] = byId[p.key][pick[p.key]]; }); return s; }
+
+function evaluate(pick, studio) {
+  const s = sel(pick);
+  const cpu = s.cpu.perf, gpu = s.gpu.perf.none ? null : s.gpu.perf, ram = s.ram.perf;
+  const G = gpu ? gpu.g3d : cpu.ig3d;
+  const g = 100 * Math.sqrt(Math.min(1, G / 40000));
+  const c = 100 * Math.pow(Math.min(1, cpu.mark / 70000), 0.75);
+  const vram = gpu ? gpu.vram : Math.min(8, ram.gb / 2);
+  const igf = gpu ? 1 : 0.85;
+  const out = {};
+  CAPS.filter(x => x.fmt).forEach(x => {
+    const ceiling = 55 + 0.45 * g;
+    const byGpu = gpu && DEC[gpu.dec][x.k];
+    const byQsv = DEC.qsv[x.k];
+    if (studio && (byGpu || byQsv)) {
+      out[x.k] = { v: ceiling, how: byGpu ? `Decodifica la tarjeta de video (${gpu.name})` : `Decodifican los gráficos integrados (${cpu.igpu})` };
+    } else {
+      let v = Math.min(70 * Math.min(1, cpu.mark / SW_NEED[x.k]), ceiling);
+      let how = "Decodifica el procesador por software";
+      if (!studio) { v = Math.min(v, 25); how = "Sin Studio: sin decodificación por hardware y el 10-bit puede no abrir"; }
+      out[x.k] = { v, how };
+    }
+  });
+  out.color = { v: g * igf, how: gpu ? `Tarjeta ${gpu.name}, ${gpu.vram} GB` : `Gráficos integrados ${cpu.igpu}, comparten la RAM` };
+  out.ia = studio
+    ? { v: g * igf * Math.pow(Math.min(1, vram / 16), 0.7), how: gpu ? (gpu.vram >= 16 ? `${gpu.vram} GB de memoria de video: cumple los 16 GB que pide Blackmagic` : `${gpu.vram} GB de memoria de video: bajo los 16 GB que pide Blackmagic`) : "Sin memoria de video propia" }
+    : { v: 0, how: "La reducción de ruido avanzada y las herramientas de IA son de Studio" };
+  const enc = gpu ? (gpu.dec === "rtx50" ? 90 : 80) : 65;
+  out.export = { v: 0.45 * enc + 0.35 * g + 0.20 * c, how: gpu ? `Codificador de la ${gpu.name} y procesador` : "Codificador Quick Sync de los gráficos integrados y procesador" };
+  const ramS = 100 * (1 - Math.exp(-ram.gb / 22));
+  out.fusion = { v: 0.6 * ramS + 0.25 * c + 0.15 * g, how: `${ram.gb} GB de RAM` + (ram.gb < 32 ? " (Blackmagic pide 32 GB para Fusion)" : "") };
+  let idx = 0;
+  CAPS.forEach(x => { out[x.k].v = Math.max(0, Math.min(100, out[x.k].v)); idx += x.w * out[x.k].v; });
+  return { caps: out, index: idx };
+}
+
+function issues(pick) {
+  const s = sel(pick), hard = [], soft = [];
+  const cpu = s.cpu.perf, gpu = s.gpu.perf.none ? null : s.gpu.perf;
+  if (s.ram.perf.modules > s.mb.perf.slots) hard.push(`La placa ${s.mb.label} tiene ${s.mb.perf.slots} ranuras y la RAM elegida usa ${s.ram.perf.modules} módulos.`);
+  if (s.cooler.perf.incluido && !cpu.boxCooler) hard.push(`El ${s.cpu.label} se vende sin disipador: elige uno.`);
+  if (gpu && gpu.len > s.case.perf.gpuMax) hard.push(`La ${gpu.name} mide ${gpu.len} mm y el gabinete admite hasta ${s.case.perf.gpuMax} mm.`);
+  if (s.cooler.perf.h && s.cooler.perf.h > s.case.perf.coolerMax) hard.push(`El disipador mide ${s.cooler.perf.h} mm y el gabinete admite hasta ${s.case.perf.coolerMax} mm.`);
+  if (gpu && gpu.reqPsu && s.psu.perf.w < gpu.reqPsu) hard.push(`NVIDIA pide una fuente de ${gpu.reqPsu} W para la ${gpu.name}; la elegida es de ${s.psu.perf.w} W.`);
+  if (cpu.gen === 14) soft.push("Procesador de 14ª generación: actualizar la BIOS de la placa a una con microcódigo Intel 0x12B o posterior.");
+  if (s.cooler.perf.h && cpu.boxCooler) soft.push("Este procesador ya trae disipador; el adicional es opcional.");
+  return { hard, soft };
+}
+
+function total(pick, card) {
+  let t = 0;
+  PARTS.forEach(p => { const o = byId[p.key][pick[p.key]]; t += (card ? o.normal : o.offer) * o.qty; });
+  return t;
+}
+function stores(pick) { return [...new Set(PARTS.map(p => byId[p.key][pick[p.key]].store).filter(Boolean))]; }
+function samePick(a, b) { return PARTS.every(p => a[p.key] === b[p.key]); }
+function currentVersion() { return DATA.versions.find(v => samePick(v.pick, state.pick)); }
+function status(v) { return v >= 70 ? ["ok", "Fluido"] : v >= 40 ? ["warn", "Usable"] : ["bad", "Lento"]; }
+
+/* ---------- Render ---------- */
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function renderVersions() {
+  const host = document.getElementById("versions");
+  host.innerHTML = "";
+  DATA.versions.forEach(v => {
+    const b = el("button", "vbtn");
+    b.type = "button";
+    b.dataset.key = v.key;
+    b.append(el("span", "vname", v.name), el("span", "vtotal js-vt"), el("span", "vidx js-vi"));
+    b.addEventListener("click", () => { state.pick = { ...v.pick }; syncRadios(); update(); });
+    host.appendChild(b);
+  });
+}
+
+function renderParts() {
+  const host = document.getElementById("parts");
+  host.innerHTML = "";
+  PARTS.forEach(p => {
+    const art = el("article", "part");
+    const head = el("div", "part-head");
+    const left = el("div");
+    left.append(el("span", "eyebrow", p.label));
+    const h = el("h3"); h.id = "h-" + p.key; left.append(h);
+    const pr = el("span", "num"); pr.id = "p-" + p.key;
+    head.append(left, pr);
+    const opts = el("div", "opts");
+    opts.setAttribute("role", "radiogroup");
+    opts.setAttribute("aria-labelledby", "h-" + p.key);
+    p.options.forEach(o => {
+      const id = `o-${p.key}-${o.id}`;
+      const lab = el("label", "opt"); lab.htmlFor = id;
+      const input = document.createElement("input");
+      input.type = "radio"; input.name = p.key; input.id = id; input.value = o.id;
+      input.addEventListener("change", () => { state.pick[p.key] = o.id; update(); });
+      const body = el("span", "opt-body");
+      const dot = el("span", "dot"); dot.setAttribute("aria-hidden", "true");
+      const name = el("span", "opt-name");
+      if (o.qty > 1) name.append(el("span", "qty", o.qty + " × "));
+      name.append(document.createTextNode(o.label));
+      const price = el("span", "opt-price num");
+      price.append(el("span", "js-price"), el("span", "alt js-alt"));
+      const spec = el("span", "opt-spec", o.spec);
+      const meta = el("span", "opt-meta");
+      meta.append(el("span", "chip js-delta"));
+      if (o.store) {
+        meta.append(el("span", "chip", o.store), el("span", "chip " + (o.stockLow ? "warn" : "ok"), o.stock));
+        const a = el("a", null, "Ver en tienda"); a.href = o.url; a.target = "_blank"; a.rel = "noopener";
+        meta.append(a);
+        if (o.solotodo) { const a2 = el("a", null, "Otras tiendas"); a2.href = o.solotodo; a2.target = "_blank"; a2.rel = "noopener"; meta.append(a2); }
+      }
+      body.append(dot, name, price, spec, meta);
+      lab.append(input, body);
+      opts.append(lab);
+    });
+    art.append(head, el("p", "part-why", p.why), opts);
+    host.append(art);
+  });
+  syncRadios();
+}
+
+function syncRadios() {
+  PARTS.forEach(p => p.options.forEach(o => { document.getElementById(`o-${p.key}-${o.id}`).checked = state.pick[p.key] === o.id; }));
+}
+
+const tip = document.getElementById("tip");
+function showTip(x, y, html) {
+  tip.innerHTML = "";
+  html.forEach((line, i) => { const d = el(i === 0 ? "strong" : "div", null, line); tip.append(d); if (i === 0) tip.append(el("br")); });
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect();
+  tip.style.left = Math.min(window.innerWidth - r.width - 8, x + 14) + "px";
+  tip.style.top = Math.max(8, y - r.height - 10) + "px";
+}
+function hideTip() { tip.hidden = true; }
+
+function renderCaps(ev, base) {
+  const host = document.getElementById("caps");
+  host.innerHTML = "";
+  CAPS.forEach(x => {
+    const cur = ev.caps[x.k], b = base.caps[x.k];
+    const [cls, word] = status(cur.v);
+    const row = el("div", "cap");
+    row.tabIndex = 0;
+    row.setAttribute("aria-label", `${x.label}: ${Math.round(cur.v)} de 100, ${word}. Versión Base: ${Math.round(b.v)}.`);
+    const name = el("div", "cap-name", x.label);
+    const val = el("div", "cap-val", String(Math.round(cur.v)));
+    const st = el("span", "chip cap-st " + cls, word);
+    const bar = el("div", "cap-bar");
+    const fill = el("div", "fill"); fill.style.width = cur.v + "%";
+    const tick = el("div", "tick"); tick.style.left = `calc(${b.v}% - 1px)`;
+    bar.append(fill, tick);
+    const how = el("div", "cap-how", cur.how);
+    row.append(name, bar, val, st, how);
+    const t = [`${Math.round(cur.v)} · ${word}`, x.label, `Versión Base: ${Math.round(b.v)}`];
+    row.addEventListener("pointermove", e => showTip(e.clientX, e.clientY, t));
+    row.addEventListener("pointerleave", hideTip);
+    row.addEventListener("focus", () => { const r = row.getBoundingClientRect(); showTip(r.left + 40, r.top + 4, t); });
+    row.addEventListener("blur", hideTip);
+    host.append(row);
+  });
+  document.getElementById("idx").textContent = Math.round(ev.index);
+}
+
+function svgEl(tag, attrs, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function renderCurve(cur) {
+  const svg = document.getElementById("curve");
+  svg.innerHTML = "";
+  const W = 640, H = 320, L = 46, R = 22, T = 18, B = 46;
+  const pts = DATA.versions.map(v => ({ name: v.name, total: total(v.pick, state.card), idx: evaluate(v.pick, state.studio).index, key: v.key }));
+  const curTotal = total(state.pick, state.card);
+  const maxT = Math.max(...pts.map(p => p.total), curTotal);
+  const step = maxT > 6e6 ? 2e6 : 1e6;
+  const xMax = Math.ceil(maxT * 1.08 / step) * step;
+  const X = t => L + (W - L - R) * t / xMax;
+  const Y = v => T + (H - T - B) * (1 - v / 100);
+  for (let v = 0; v <= 100; v += 25) {
+    svg.append(svgEl("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "grid" }));
+    svg.append(svgEl("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end", class: "axis-t" }, String(v)));
+  }
+  for (let t = 0; t <= xMax; t += step) {
+    svg.append(svgEl("text", { x: X(t), y: H - B + 18, "text-anchor": "middle", class: "axis-t" }, String(t / 1e6)));
+  }
+  svg.append(svgEl("text", { x: (L + W - R) / 2, y: H - 8, "text-anchor": "middle", class: "axis-title" }, "Precio total, millones de pesos"));
+  svg.append(svgEl("text", { x: 12, y: T + (H - T - B) / 2, "text-anchor": "middle", class: "axis-title", transform: `rotate(-90 12 ${T + (H - T - B) / 2})` }, "Índice estimado"));
+  const sorted = [...pts].sort((a, b) => a.total - b.total);
+  svg.append(svgEl("polyline", { points: sorted.map(p => `${X(p.total)},${Y(p.idx)}`).join(" "), class: "vline" }));
+  const curV = currentVersion();
+  const curIdx = evaluate(state.pick, state.studio).index;
+  sorted.forEach((p, i) => {
+    const isCur = curV && curV.key === p.key;
+    const cx = X(p.total), cy = Y(p.idx);
+    svg.append(svgEl("circle", { cx, cy, r: isCur ? 6 : 4.5, class: isCur ? "sel" : "vdot" }));
+    // Etiquetas centradas sobre el punto (bajo el punto si queda en la mitad inferior) para no cruzar la línea.
+    const below = p.idx < 50;
+    const lx = Math.min(W - R - 40, Math.max(L + 40, cx));
+    const ly = below ? cy + 20 : cy - 26;
+    svg.append(svgEl("text", { x: lx, y: ly, "text-anchor": "middle", class: "vlab" }, p.name));
+    svg.append(svgEl("text", { x: lx, y: ly + 13, "text-anchor": "middle", class: "vlab sub" }, `${Math.round(p.idx)} · ${MM(p.total)}`));
+    const hit = svgEl("circle", { cx, cy, r: 14, class: "hit", tabindex: 0, "aria-label": `${p.name}: índice ${Math.round(p.idx)}, ${CLP(p.total)}` });
+    const t = [String(Math.round(p.idx)), `Versión ${p.name}`, CLP(p.total)];
+    hit.addEventListener("pointermove", e => showTip(e.clientX, e.clientY, t));
+    hit.addEventListener("pointerleave", hideTip);
+    hit.addEventListener("focus", () => { const r = hit.getBoundingClientRect(); showTip(r.right, r.top, t); });
+    hit.addEventListener("blur", hideTip);
+    hit.addEventListener("click", () => { state.pick = { ...DATA.versions.find(v => v.key === p.key).pick }; syncRadios(); update(); });
+    svg.append(hit);
+  });
+  if (!curV) {
+    const cx = X(curTotal), cy = Y(curIdx);
+    svg.append(svgEl("circle", { cx, cy, r: 6.5, class: "sel" }));
+    const right = cx < W - 170;
+    svg.append(svgEl("text", { x: right ? cx + 11 : cx - 11, y: cy - 10, "text-anchor": right ? "start" : "end", class: "sel-lab" }, `Elegida · ${Math.round(curIdx)}`));
+    const hit = svgEl("circle", { cx, cy, r: 14, class: "hit", tabindex: 0, "aria-label": `Configuración elegida: índice ${Math.round(curIdx)}, ${CLP(curTotal)}` });
+    const t = [String(Math.round(curIdx)), "Configuración elegida", CLP(curTotal)];
+    hit.addEventListener("pointermove", e => showTip(e.clientX, e.clientY, t));
+    hit.addEventListener("pointerleave", hideTip);
+    svg.append(hit);
+  }
+}
+
+function renderTable() {
+  const tb = document.getElementById("vtable");
+  tb.innerHTML = "";
+  const curV = currentVersion();
+  DATA.versions.forEach(v => {
+    const tr = el("tr", curV && curV.key === v.key ? "current" : "");
+    const b = el("button", "btn ghost", curV && curV.key === v.key ? "Elegida" : "Elegir");
+    b.type = "button";
+    b.addEventListener("click", () => { state.pick = { ...v.pick }; syncRadios(); update(); });
+    const tdB = el("td"); tdB.append(b);
+    const tdN = el("td"); tdN.append(el("strong", null, v.name));
+    tr.append(tdN, el("td", "small", v.blurb), el("td", "n", CLP(total(v.pick, state.card))), el("td", "n", String(Math.round(evaluate(v.pick, state.studio).index))), el("td", "small", stores(v.pick).join(" + ")), tdB);
+    tb.append(tr);
+  });
+}
+
+function renderMatrix() {
+  const s = sel(state.pick);
+  const cols = ["qsv", "arc", "rtx50", "rtx40", "amd"];
+  const on = new Set(["qsv"]);
+  if (!s.gpu.perf.none) on.add(s.gpu.perf.dec);
+  document.querySelectorAll("#matrix-head th[data-col]").forEach(th => th.classList.toggle("on", on.has(th.dataset.col)));
+  const body = document.getElementById("matrix");
+  body.innerHTML = "";
+  DATA.matrix.forEach(r => {
+    const tr = el("tr");
+    tr.append(el("td", null, r.fmt));
+    r.v.forEach((x, i) => tr.append(el("td", (on.has(cols[i]) ? "on " : "") + (x ? "yes" : "no"), x ? "Sí" : "No")));
+    body.append(tr);
+  });
+}
+
+function update() {
+  const cur = evaluate(state.pick, state.studio);
+  const base = evaluate(DATA.versions[0].pick, state.studio);
+  const t = total(state.pick, state.card) + (state.armado ? (state.card ? DATA.armado.normal : DATA.armado.offer) : 0);
+  const curV = currentVersion();
+  document.getElementById("sum-label").textContent = `${curV ? "Versión " + curV.name : "Configuración personalizada"} · ${state.card ? "otros medios de pago" : "transferencia"}`;
+  document.getElementById("total").textContent = CLP(t);
+  const cap = DATA.budget;
+  document.getElementById("meter-fill").style.width = Math.min(100, t / cap * 100) + "%";
+  document.getElementById("meter").classList.toggle("over", t > cap);
+  const st = document.getElementById("status");
+  st.className = "status " + (t > cap ? "warn" : "ok");
+  st.textContent = t > cap ? `Sobre el presupuesto inicial por ${CLP(t - cap)}` : `Dentro del presupuesto inicial · quedan ${CLP(cap - t)}`;
+  const iss = issues(state.pick);
+  const ul = document.getElementById("issues");
+  ul.innerHTML = "";
+  if (iss.hard.length === 0) ul.append(el("li", "soft", "Piezas compatibles entre sí."));
+  iss.hard.forEach(m => ul.append(el("li", "hard", m)));
+  iss.soft.forEach(m => ul.append(el("li", "soft", m)));
+  const dl = document.getElementById("stores");
+  dl.innerHTML = "";
+  stores(state.pick).forEach(sname => {
+    const n = PARTS.filter(p => byId[p.key][state.pick[p.key]].store === sname).length;
+    dl.append(el("dt", null, sname), el("dd", null, `${n} ${n === 1 ? "pieza" : "piezas"}` + (sname === "MyShop" ? " · retiro en Providencia" : "")));
+  });
+  document.getElementById("armado-price").textContent = CLP(state.card ? DATA.armado.normal : DATA.armado.offer);
+
+  PARTS.forEach(p => {
+    const selO = byId[p.key][state.pick[p.key]];
+    document.getElementById("h-" + p.key).textContent = (selO.qty > 1 ? selO.qty + " × " : "") + selO.label;
+    document.getElementById("p-" + p.key).textContent = CLP((state.card ? selO.normal : selO.offer) * selO.qty);
+    p.options.forEach(o => {
+      const lab = document.querySelector(`label[for="o-${p.key}-${o.id}"]`);
+      const line = (state.card ? o.normal : o.offer) * o.qty;
+      const d = line - (state.card ? selO.normal : selO.offer) * selO.qty;
+      lab.querySelector(".js-price").textContent = CLP(line);
+      lab.querySelector(".js-alt").textContent = o.id === selO.id ? "elegida" : d === 0 ? "mismo precio" : (d > 0 ? "+" : "−") + CLP(Math.abs(d));
+      const chip = lab.querySelector(".js-delta");
+      if (o.id === selO.id) { chip.className = "chip js-delta"; chip.textContent = `índice ${Math.round(cur.index)}`; return; }
+      const trial = { ...state.pick, [p.key]: o.id };
+      const ti = issues(trial);
+      if (ti.hard.length > iss.hard.length) { chip.className = "chip warn js-delta"; chip.textContent = "requiere cambiar otra pieza"; return; }
+      const di = Math.round(evaluate(trial, state.studio).index - cur.index);
+      chip.className = "chip js-delta" + (di > 0 ? " up" : "");
+      chip.textContent = di === 0 ? "índice sin cambio" : `índice ${di > 0 ? "+" : "−"}${Math.abs(di)}`;
+    });
+  });
+
+  document.querySelectorAll("#versions .vbtn").forEach(b => {
+    const v = DATA.versions.find(x => x.key === b.dataset.key);
+    b.setAttribute("aria-pressed", String(!!curV && curV.key === v.key));
+    b.querySelector(".js-vt").textContent = CLP(total(v.pick, state.card));
+    b.querySelector(".js-vi").textContent = `índice ${Math.round(evaluate(v.pick, state.studio).index)} · ${stores(v.pick).join(" + ")}`;
+  });
+  renderCaps(cur, base);
+  renderCurve(cur);
+  renderTable();
+  renderMatrix();
+}
+
+function shoppingList() {
+  const curV = currentVersion();
+  const lines = [`Cotización PC edición 4K · ${curV ? "versión " + curV.name : "configuración personalizada"} · precios revisados ${DATA.checkedFrom}`, ""];
+  let t = 0;
+  PARTS.forEach(p => {
+    const o = byId[p.key][state.pick[p.key]];
+    const v = (state.card ? o.normal : o.offer) * o.qty;
+    t += v;
+    lines.push(`${p.label}: ${o.qty > 1 ? o.qty + " x " : ""}${o.label}${o.store ? " · " + o.store : ""} · ${CLP(v)}`);
+    if (o.url) lines.push(`  ${o.url}`);
+  });
+  if (state.armado) { const v = state.card ? DATA.armado.normal : DATA.armado.offer; t += v; lines.push(`Armado: Servicio de Armado Gamer · MyShop · ${CLP(v)}`, `  ${DATA.armado.url}`); }
+  lines.push("", `Total (${state.card ? "otros medios de pago" : "transferencia"}): ${CLP(t)}`);
+  return lines.join("\n");
+}
+
+document.getElementById("mode").addEventListener("change", e => { state.card = e.target.checked; update(); });
+document.getElementById("armado").addEventListener("change", e => { state.armado = e.target.checked; update(); });
+document.getElementById("studio").addEventListener("change", e => { state.studio = e.target.checked; update(); });
+document.getElementById("copy").addEventListener("click", () => {
+  const text = shoppingList();
+  const out = document.getElementById("copy-out");
+  const btn = document.getElementById("copy");
+  const fallback = () => { out.hidden = false; out.value = text; out.focus(); out.select(); btn.textContent = "Selecciona y copia el texto"; };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => { btn.textContent = "Lista copiada"; setTimeout(() => { btn.textContent = "Copiar lista de compra"; }, 2200); }, fallback);
+  } else { fallback(); }
+});
+document.getElementById("studio-clp").textContent = CLP(DATA.studio.clp);
+document.getElementById("checked").textContent = `${DATA.checkedFrom} a ${DATA.checkedTo}`;
+renderVersions();
+renderParts();
+update();
+</script>
+
+</body>
+</html>
